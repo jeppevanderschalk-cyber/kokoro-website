@@ -14,24 +14,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="24" cy="32" r="18" fill="none" stroke="%233F918B" stroke-width="4"/><circle cx="40" cy="32" r="18" fill="none" stroke="%233F918B" stroke-width="4"/></svg>'>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="24" cy="32" r="18" fill="none" stroke="%232E6F68" stroke-width="4"/><circle cx="40" cy="32" r="18" fill="none" stroke="%232E6F68" stroke-width="4"/></svg>'>
 <style>
 /* ============================================================
-   KOKORO — design tokens (exact, uit build-spec)
+   KOKORO — design tokens
    ============================================================ */
 :root{
-  --teal:        #3F918B;   /* primair, uit logo */
-  --teal-licht:  #6CAAA3;
-  --teal-diep:   #2C6C67;   /* hover */
-  --ink:         #21322F;   /* tekst / donkere secties */
-  --creme:       #F4F1EA;   /* achtergrond, = logo-achtergrond */
-  --creme-2:     #EAE6DA;
-  --lijn:        #D5E4DC;
+  --groen:       #2E6F68;
+  --groen-licht: #88B7AE;
+  --groen-diep:  #1F514C;
+  --ink:         #1B2725;
+  --zand:        #F7F4EE;
+  --zand-2:      #EEE7DA;
+  --salie:       #EEF5F2;
+  --lijn:        #D8E3DD;
+  --goud:        #C7A66A;
+  --tracker-ink: #21322F;
 
-  /* Transformatie Tracker signaalpalet — apart product, NIET mengen met merk-teal */
-  --tt-groen:    #1D9E75;
-  --tt-goud:     #C48E1A;
-  --tt-oranje:   #D85A30;
+  /* Transformatie Tracker signaalpalet — apart product, niet mengen met merkpalet */
+  --tt-groen:    #2E8B57;
+  --tt-goud:     #D6A348;
+  --tt-oranje:   #C96A3B;
+  --tt-rood:     #A94A4A;
+  --tt-blauw:    #4E7FA6;
 
   --font-head: 'Sora', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -43,13 +48,13 @@ html{ scroll-behavior:smooth; }
 body{
   font-family:var(--font-body);
   color:var(--ink);
-  background:var(--creme);
+  background:var(--zand);
   line-height:1.65;
   font-size:17px;
   -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3{ font-family:var(--font-head); line-height:1.15; font-weight:700; }
-a{ color:var(--teal); }
+a{ color:var(--groen); }
 .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
 section{ padding:96px 0; }
 
@@ -57,7 +62,7 @@ section{ padding:96px 0; }
   font-family:var(--font-head);
   font-size:13px; font-weight:600;
   letter-spacing:.22em; text-transform:uppercase;
-  color:var(--teal);
+  color:var(--groen);
   display:block; margin-bottom:18px;
 }
 
@@ -71,7 +76,7 @@ section{ padding:96px 0; }
    ============================================================ */
 nav{
   position:sticky; top:0; z-index:50;
-  background:rgba(244,241,234,.92);
+  background:rgba(247,244,238,.92);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--lijn);
 }
@@ -88,7 +93,7 @@ nav{
 .brand-sub{
   font-size:11px; font-weight:600;
   letter-spacing:.24em;
-  color:var(--teal);
+  color:var(--groen);
   margin-left:2px;
 }
 .nav-links{ display:flex; gap:30px; align-items:center; }
@@ -96,7 +101,7 @@ nav{
   color:var(--ink); text-decoration:none;
   font-size:15px; font-weight:500;
 }
-.nav-links a:hover{ color:var(--teal-diep); }
+.nav-links a:hover{ color:var(--groen-diep); }
 .nav-toggle{
   display:none; background:none; border:none; cursor:pointer; padding:6px;
 }
@@ -107,20 +112,20 @@ nav{
 /* ============================================================
    Hero
    ============================================================ */
-.hero{ padding:110px 0 120px; }
+.hero{ padding:110px 0 120px; background:var(--zand); }
 .hero .wrap{
   display:grid; grid-template-columns:1.15fr .85fr;
   gap:60px; align-items:center;
 }
 .hero h1{ font-size:clamp(36px,4.6vw,56px); margin-bottom:24px; }
-.hero p.sub{ font-size:19px; max-width:52ch; margin-bottom:36px; color:#3c4f4b; }
+.hero p.sub{ font-size:19px; max-width:52ch; margin-bottom:36px; color:#3D504C; }
 
 /* TAGLINE_PROMINENT = true → tagline als groot hero-element */
 .hero .tagline-groot{
   display:none;
   font-family:var(--font-head); font-weight:700;
   font-size:clamp(40px,5.2vw,64px);
-  color:var(--teal); margin-bottom:20px;
+  color:var(--groen); margin-bottom:20px;
 }
 body.tagline-prominent .hero .tagline-groot{ display:block; }
 body.tagline-prominent .hero .eyebrow{ display:none; }
@@ -129,46 +134,50 @@ body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:6
 .btn{
   display:inline-block;
   font-family:var(--font-head); font-weight:600; font-size:16px;
-  background:var(--teal); color:#fff;
+  background:var(--groen); color:#fff;
   padding:16px 34px; border-radius:999px;
   text-decoration:none;
-  transition:background .18s ease;
+  box-shadow:0 10px 24px rgba(46,111,104,.18);
+  transition:background .18s ease, box-shadow .18s ease;
 }
-.btn:hover{ background:var(--teal-diep); }
-.btn.licht{ background:#fff; color:var(--teal-diep); }
-.btn.licht:hover{ background:var(--creme-2); }
+.btn:hover{ background:var(--groen-diep); box-shadow:0 12px 28px rgba(31,81,76,.22); }
+.btn.licht{ background:transparent; color:var(--groen-diep); border:1px solid var(--groen); box-shadow:none; }
+.btn.licht:hover{ background:var(--salie); }
 
 .hero-motief{ text-align:center; }
 .hero-motief svg{ width:100%; max-width:420px; height:auto; }
 
 /* ============================================================
-   Voor wie (teal vlak)
+   Voor wie
    ============================================================ */
-.voorwie{ background:var(--teal); color:#fff; }
-.voorwie .eyebrow{ color:var(--creme); opacity:.85; }
+.voorwie{ background:var(--salie); color:var(--ink); }
+.voorwie .eyebrow{ color:var(--groen); opacity:1; }
 .voorwie h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; max-width:24ch; }
-.voorwie p.lead{ max-width:60ch; margin-bottom:52px; color:rgba(255,255,255,.88); }
+.voorwie p.lead{ max-width:60ch; margin-bottom:52px; color:#3D504C; }
 .kaarten{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
 .kaart{
-  background:var(--creme); color:var(--ink);
+  background:#fff; color:var(--ink);
+  border:1px solid var(--lijn);
+  box-shadow:0 10px 30px rgba(27,39,37,.06);
   border-radius:18px; padding:34px 30px;
 }
 .kaart h3{ font-size:20px; margin:18px 0 10px; }
-.kaart p{ font-size:15.5px; color:#3c4f4b; }
+.kaart p{ font-size:15.5px; color:#3D504C; }
 
 /* ============================================================
    Aanpak — drie bouwstenen
    ============================================================ */
+.aanpak{ background:var(--zand); }
 .aanpak h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; }
-.aanpak p.lead{ max-width:62ch; margin-bottom:56px; color:#3c4f4b; }
+.aanpak p.lead{ max-width:62ch; margin-bottom:56px; color:#3D504C; }
 .bouwstenen{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
 .bouwsteen h3{ font-size:21px; margin:20px 0 10px; }
-.bouwsteen p{ font-size:15.5px; color:#3c4f4b; }
+.bouwsteen p{ font-size:15.5px; color:#3D504C; }
 
 /* ============================================================
    De naam (crème-2 band)
    ============================================================ */
-.naam{ background:var(--creme-2); padding:72px 0; border-bottom:1px solid #d9d3c4; }
+.naam{ background:var(--zand-2); padding:72px 0; border-bottom:1px solid #DDD5C7; }
 .naam-inner{
   display:grid; grid-template-columns:auto 1fr;
   gap:52px; align-items:center;
@@ -176,37 +185,38 @@ body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:6
 .kanji{
   font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
   font-size:110px; line-height:1;
-  color:var(--teal);
+  color:var(--groen);
 }
 .naam-groot{
   font-family:var(--font-head); font-weight:600;
   font-size:clamp(20px,2.4vw,26px); line-height:1.45;
   margin-bottom:12px;
 }
-.naam-sub{ color:#3c4f4b; max-width:62ch; }
+.naam-sub{ color:#3D504C; max-width:62ch; }
 
 /* ============================================================
-   Diensten (crème-2)
+   Diensten
    ============================================================ */
-.diensten{ background:var(--creme-2); }
+.diensten{ background:#fff; }
 .diensten h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; }
-.diensten p.lead{ max-width:60ch; margin-bottom:48px; color:#3c4f4b; }
+.diensten p.lead{ max-width:60ch; margin-bottom:48px; color:#3D504C; }
 .dienst{
   display:grid; grid-template-columns:70px 1fr 2fr;
   gap:28px; align-items:baseline;
-  padding:30px 0; border-top:1px solid #d9d3c4;
+  padding:30px 0; border-top:1px solid var(--lijn);
 }
-.dienst:last-child{ border-bottom:1px solid #d9d3c4; }
+.dienst:last-child{ border-bottom:1px solid var(--lijn); }
 .dienst .nr{
   font-family:var(--font-head); font-weight:700;
-  font-size:16px; color:var(--teal);
+  font-size:16px; color:var(--goud);
 }
 .dienst h3{ font-size:20px; }
-.dienst p{ font-size:15.5px; color:#3c4f4b; }
+.dienst p{ font-size:15.5px; color:#3D504C; }
 
 /* ============================================================
    Over mij
    ============================================================ */
+.over{ background:var(--zand); }
 .over .wrap{
   display:grid; grid-template-columns:.85fr 1.15fr;
   gap:64px; align-items:center;
@@ -215,7 +225,7 @@ body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:6
   position:relative;
   border-radius:24px; overflow:hidden;
   aspect-ratio:3/2;
-  background:var(--creme-2);
+  background:var(--zand-2);
   border:1px solid var(--lijn);
 }
 .portret img{
@@ -226,30 +236,30 @@ body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:6
   position:absolute; inset:0;
   display:flex; flex-direction:column; gap:16px;
   align-items:center; justify-content:center;
-  color:var(--teal); font-family:var(--font-head);
+  color:var(--groen); font-family:var(--font-head);
   font-size:13px; letter-spacing:.18em; text-transform:uppercase;
 }
 .over h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:20px; }
-.over p{ margin-bottom:18px; color:#3c4f4b; }
+.over p{ margin-bottom:18px; color:#3D504C; }
 .stats{ display:flex; gap:48px; margin-top:34px; }
 .stat .cijfer{
   font-family:var(--font-head); font-weight:700;
-  font-size:40px; color:var(--teal);
+  font-size:40px; color:var(--groen);
 }
-.stat .label{ font-size:14px; color:#3c4f4b; }
+.stat .label{ font-size:14px; color:#3D504C; }
 
 /* ============================================================
    Transformatie Tracker (ink vlak)
    ============================================================ */
-.tracker{ background:var(--ink); color:var(--creme); }
-.tracker .eyebrow{ color:var(--teal-licht); }
+.tracker{ background:var(--tracker-ink); color:var(--zand); }
+.tracker .eyebrow{ color:var(--groen-licht); }
 .tracker h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:16px; }
-.tracker p.lead{ max-width:62ch; color:rgba(244,241,234,.82); margin-bottom:40px; }
+.tracker p.lead{ max-width:62ch; color:rgba(247,244,238,.82); margin-bottom:40px; }
 .pill{
   display:inline-block;
   font-family:var(--font-head); font-size:13px; font-weight:600;
   letter-spacing:.06em;
-  border:1px solid var(--teal-licht); color:var(--teal-licht);
+  border:1px solid var(--goud); color:var(--goud);
   padding:8px 18px; border-radius:999px;
   margin-bottom:28px;
 }
@@ -258,8 +268,8 @@ body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:6
 }
 .leefgebied{
   display:flex; align-items:center; gap:10px;
-  background:rgba(244,241,234,.07);
-  border:1px solid rgba(244,241,234,.14);
+  background:rgba(247,244,238,.07);
+  border:1px solid rgba(247,244,238,.14);
   padding:10px 18px; border-radius:999px;
   font-size:14.5px; font-weight:500;
 }
@@ -267,18 +277,20 @@ body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:6
 .dot.groen{ background:var(--tt-groen); }
 .dot.goud{ background:var(--tt-goud); }
 .dot.oranje{ background:var(--tt-oranje); }
+.dot.rood{ background:var(--tt-rood); }
+.dot.blauw{ background:var(--tt-blauw); }
 .tracker-features{
   display:grid; grid-template-columns:repeat(4,1fr); gap:26px;
 }
-.tfeature h3{ font-size:17px; margin-bottom:8px; color:var(--creme); }
-.tfeature p{ font-size:14.5px; color:rgba(244,241,234,.72); }
+.tfeature h3{ font-size:17px; margin-bottom:8px; color:var(--zand); }
+.tfeature p{ font-size:14.5px; color:rgba(247,244,238,.72); }
 
 /* ============================================================
    Contact
    ============================================================ */
 .contact{ text-align:center; padding:120px 0; }
 .contact h2{ font-size:clamp(30px,3.8vw,44px); margin-bottom:18px; }
-.contact p{ max-width:52ch; margin:0 auto 38px; color:#3c4f4b; }
+.contact p{ max-width:52ch; margin:0 auto 38px; color:#3D504C; }
 .contact .mail{ display:block; margin-top:22px; font-size:15px; }
 
 /* ============================================================
@@ -291,7 +303,7 @@ footer{
 .footer-inner{
   max-width:var(--maxw); margin:0 auto; padding:0 28px;
   display:flex; align-items:center; justify-content:space-between;
-  font-size:14px; color:#3c4f4b;
+  font-size:14px; color:#3D504C;
 }
 .footer-brand{
   display:flex; align-items:center; gap:10px;
@@ -308,7 +320,7 @@ footer{
 }
 .kaart:hover{
   transform:translateY(-6px);
-  box-shadow:0 16px 32px rgba(33,50,47,.14);
+  box-shadow:0 16px 32px rgba(27,39,37,.14);
 }
 .reveal{
   opacity:0; transform:translateY(26px);
@@ -346,7 +358,7 @@ footer{
   .nav-links{
     display:none;
     position:absolute; top:100%; left:0; right:0;
-    background:var(--creme);
+    background:var(--zand);
     border-bottom:1px solid var(--lijn);
     flex-direction:column; gap:0; padding:8px 0;
   }
@@ -368,7 +380,7 @@ footer{
         <defs>
           <pattern id="strepen-nav" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
             <rect width="7" height="7" fill="none"/>
-            <line x1="0" y1="0" x2="0" y2="7" stroke="#3F918B" stroke-width="3"/>
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#2E6F68" stroke-width="3"/>
           </pattern>
           <clipPath id="lens-nav">
             <circle cx="50" cy="30" r="24"/>
@@ -377,8 +389,8 @@ footer{
         <g clip-path="url(#lens-nav)">
           <circle cx="34" cy="30" r="24" fill="url(#strepen-nav)"/>
         </g>
-        <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-        <circle cx="50" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+        <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+        <circle cx="50" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
       </svg>
       <span>Kokoro <span class="brand-sub">begeleiding</span></span>
     </a>
@@ -411,7 +423,7 @@ footer{
         <defs>
           <pattern id="strepen-hero" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)">
             <rect width="14" height="14" fill="none"/>
-            <line x1="0" y1="0" x2="0" y2="14" stroke="#3F918B" stroke-width="5"/>
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#2E6F68" stroke-width="5"/>
           </pattern>
           <clipPath id="lens-hero">
             <circle cx="252" cy="160" r="118">
@@ -424,10 +436,10 @@ footer{
             <animate attributeName="cx" values="168;186;168" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
           </circle>
         </g>
-        <circle cx="168" cy="160" r="118" fill="none" stroke="#3F918B" stroke-width="7">
+        <circle cx="168" cy="160" r="118" fill="none" stroke="#2E6F68" stroke-width="7">
           <animate attributeName="cx" values="168;186;168" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
         </circle>
-        <circle cx="252" cy="160" r="118" fill="none" stroke="#6CAAA3" stroke-width="7">
+        <circle cx="252" cy="160" r="118" fill="none" stroke="#88B7AE" stroke-width="7">
           <animate attributeName="cx" values="252;234;252" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
         </circle>
       </svg>
@@ -444,24 +456,24 @@ footer{
     <div class="kaarten">
       <div class="kaart">
         <svg class="mark" width="46" height="34" viewBox="0 0 84 60" aria-hidden="true">
-          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4"/>
         </svg>
         <h3>Bijscholing van uw team</h3>
         <p>Uw begeleiders doen goed werk, maar u wilt meer diepgang en een gedeelde taal. Training en workshops die direct toepasbaar zijn in de dagelijkse begeleiding.</p>
       </div>
       <div class="kaart">
         <svg class="mark" width="46" height="34" viewBox="0 0 84 60" aria-hidden="true">
-          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4"/>
         </svg>
         <h3>Methodiek aanscherpen</h3>
         <p>Uw woonvorm heeft een werkwijze, maar die leeft onvoldoende of is niet concreet genoeg. Samen maken we de methodiek scherp, werkbaar en overdraagbaar.</p>
       </div>
       <div class="kaart">
         <svg class="mark" width="46" height="34" viewBox="0 0 84 60" aria-hidden="true">
-          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4"/>
         </svg>
         <h3>Tijdelijke inzet</h3>
         <p>Een gat in het rooster, een team in opbouw of extra handen in een drukke periode. Een ervaren begeleider die dag één meedraait en kwaliteit meebrengt.</p>
@@ -479,24 +491,24 @@ footer{
     <div class="bouwstenen">
       <div class="bouwsteen">
         <svg class="mark" width="52" height="38" viewBox="0 0 84 60" aria-hidden="true">
-          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4" opacity=".45"/>
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4" opacity=".45"/>
         </svg>
         <h3>Identiteit</h3>
         <p>Niet beginnen bij het probleem, maar bij de persoon: wie wil deze bewoner zijn? Doelen die daaraan raken, houden stand als het spannend wordt.</p>
       </div>
       <div class="bouwsteen">
         <svg class="mark" width="52" height="38" viewBox="0 0 84 60" aria-hidden="true">
-          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4" opacity=".45"/>
-          <circle cx="50" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4" opacity=".45"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
         </svg>
         <h3>Vaste gewoontes</h3>
         <p>Grote plannen sneuvelen, kleine gewoontes blijven. Samen met de bewoner bouwen aan haalbare routines die het zorgplan dragen in het dagelijks leven.</p>
       </div>
       <div class="bouwsteen">
         <svg class="mark" width="52" height="38" viewBox="0 0 84 60" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-          <circle cx="54" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+          <circle cx="54" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4"/>
         </svg>
         <h3>Omgeving inrichten</h3>
         <p>De woonvorm zelf is een interventie. Van huiskamer tot huisregels: een omgeving die gewenst gedrag makkelijk maakt en terugval minder vanzelfsprekend.</p>
@@ -551,8 +563,8 @@ footer{
     <div class="portret">
       <div class="placeholder" aria-hidden="true">
         <svg width="90" height="64" viewBox="0 0 84 60">
-          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4"/>
         </svg>
         Portret
       </div>
@@ -629,8 +641,8 @@ footer{
   <div class="footer-inner">
     <div class="footer-brand">
       <svg class="mark" width="34" height="24" viewBox="0 0 84 60" aria-hidden="true">
-        <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
-        <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+        <circle cx="34" cy="30" r="24" fill="none" stroke="#2E6F68" stroke-width="4"/>
+        <circle cx="50" cy="30" r="24" fill="none" stroke="#88B7AE" stroke-width="4"/>
       </svg>
       <span>Kokoro <span class="brand-sub">begeleiding</span></span>
     </div>
