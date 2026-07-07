@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokoro — Vrijheid in verbinding</title>
+<meta name="description" content="Kokoro versterkt begeleiding in beschermd wonen: training, coaching, methodiek-consult en tijdelijke inzet. Door Jeppe van der Schalk, begeleider en ontwikkelaar van de Transformatie Tracker.">
+<link rel="canonical" href="https://www.kokoro-begeleiding.nl/">
+<meta property="og:title" content="Kokoro — Vrijheid in verbinding">
+<meta property="og:description" content="Kokoro versterkt begeleiding in beschermd wonen: training, coaching, methodiek-consult en tijdelijke inzet.">
+<meta property="og:url" content="https://www.kokoro-begeleiding.nl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="24" cy="32" r="18" fill="none" stroke="%233F918B" stroke-width="4"/><circle cx="40" cy="32" r="18" fill="none" stroke="%233F918B" stroke-width="4"/></svg>'>
+<style>
+/* ============================================================
+   KOKORO — design tokens (exact, uit build-spec)
+   ============================================================ */
+:root{
+  --teal:        #3F918B;   /* primair, uit logo */
+  --teal-licht:  #6CAAA3;
+  --teal-diep:   #2C6C67;   /* hover */
+  --ink:         #21322F;   /* tekst / donkere secties */
+  --creme:       #F4F1EA;   /* achtergrond, = logo-achtergrond */
+  --creme-2:     #EAE6DA;
+  --lijn:        #D5E4DC;
+
+  /* Transformatie Tracker signaalpalet — apart product, NIET mengen met merk-teal */
+  --tt-groen:    #1D9E75;
+  --tt-goud:     #C48E1A;
+  --tt-oranje:   #D85A30;
+
+  --font-head: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --maxw: 1120px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--creme);
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{ font-family:var(--font-head); line-height:1.15; font-weight:700; }
+a{ color:var(--teal); }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+section{ padding:96px 0; }
+
+.eyebrow{
+  font-family:var(--font-head);
+  font-size:13px; font-weight:600;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--teal);
+  display:block; margin-bottom:18px;
+}
+
+/* ============================================================
+   Signature: overlappende cirkels, gestreepte overlap
+   ============================================================ */
+.mark{ display:inline-block; vertical-align:middle; }
+
+/* ============================================================
+   Nav
+   ============================================================ */
+nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(244,241,234,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--lijn);
+}
+.nav-inner{
+  max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--font-head); font-weight:700; font-size:21px;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink); text-decoration:none;
+}
+.brand-sub{
+  font-size:11px; font-weight:600;
+  letter-spacing:.24em;
+  color:var(--teal);
+  margin-left:2px;
+}
+.nav-links{ display:flex; gap:30px; align-items:center; }
+.nav-links a{
+  color:var(--ink); text-decoration:none;
+  font-size:15px; font-weight:500;
+}
+.nav-links a:hover{ color:var(--teal-diep); }
+.nav-toggle{
+  display:none; background:none; border:none; cursor:pointer; padding:6px;
+}
+.nav-toggle span{
+  display:block; width:24px; height:2px; background:var(--ink); margin:5px 0;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{ padding:110px 0 120px; }
+.hero .wrap{
+  display:grid; grid-template-columns:1.15fr .85fr;
+  gap:60px; align-items:center;
+}
+.hero h1{ font-size:clamp(36px,4.6vw,56px); margin-bottom:24px; }
+.hero p.sub{ font-size:19px; max-width:52ch; margin-bottom:36px; color:#3c4f4b; }
+
+/* TAGLINE_PROMINENT = true → tagline als groot hero-element */
+.hero .tagline-groot{
+  display:none;
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(40px,5.2vw,64px);
+  color:var(--teal); margin-bottom:20px;
+}
+body.tagline-prominent .hero .tagline-groot{ display:block; }
+body.tagline-prominent .hero .eyebrow{ display:none; }
+body.tagline-prominent .hero h1{ font-size:clamp(24px,2.6vw,32px); font-weight:600; }
+
+.btn{
+  display:inline-block;
+  font-family:var(--font-head); font-weight:600; font-size:16px;
+  background:var(--teal); color:#fff;
+  padding:16px 34px; border-radius:999px;
+  text-decoration:none;
+  transition:background .18s ease;
+}
+.btn:hover{ background:var(--teal-diep); }
+.btn.licht{ background:#fff; color:var(--teal-diep); }
+.btn.licht:hover{ background:var(--creme-2); }
+
+.hero-motief{ text-align:center; }
+.hero-motief svg{ width:100%; max-width:420px; height:auto; }
+
+/* ============================================================
+   Voor wie (teal vlak)
+   ============================================================ */
+.voorwie{ background:var(--teal); color:#fff; }
+.voorwie .eyebrow{ color:var(--creme); opacity:.85; }
+.voorwie h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; max-width:24ch; }
+.voorwie p.lead{ max-width:60ch; margin-bottom:52px; color:rgba(255,255,255,.88); }
+.kaarten{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.kaart{
+  background:var(--creme); color:var(--ink);
+  border-radius:18px; padding:34px 30px;
+}
+.kaart h3{ font-size:20px; margin:18px 0 10px; }
+.kaart p{ font-size:15.5px; color:#3c4f4b; }
+
+/* ============================================================
+   Aanpak — drie bouwstenen
+   ============================================================ */
+.aanpak h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; }
+.aanpak p.lead{ max-width:62ch; margin-bottom:56px; color:#3c4f4b; }
+.bouwstenen{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+.bouwsteen h3{ font-size:21px; margin:20px 0 10px; }
+.bouwsteen p{ font-size:15.5px; color:#3c4f4b; }
+
+/* ============================================================
+   Diensten (crème-2)
+   ============================================================ */
+.diensten{ background:var(--creme-2); }
+.diensten h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; }
+.diensten p.lead{ max-width:60ch; margin-bottom:48px; color:#3c4f4b; }
+.dienst{
+  display:grid; grid-template-columns:70px 1fr 2fr;
+  gap:28px; align-items:baseline;
+  padding:30px 0; border-top:1px solid #d9d3c4;
+}
+.dienst:last-child{ border-bottom:1px solid #d9d3c4; }
+.dienst .nr{
+  font-family:var(--font-head); font-weight:700;
+  font-size:16px; color:var(--teal);
+}
+.dienst h3{ font-size:20px; }
+.dienst p{ font-size:15.5px; color:#3c4f4b; }
+
+/* ============================================================
+   Over mij
+   ============================================================ */
+.over .wrap{
+  display:grid; grid-template-columns:.85fr 1.15fr;
+  gap:64px; align-items:center;
+}
+.portret{
+  position:relative;
+  border-radius:24px; overflow:hidden;
+  aspect-ratio:3/2;
+  background:var(--creme-2);
+  border:1px solid var(--lijn);
+}
+.portret img{
+  position:relative;
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.portret .placeholder{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; gap:16px;
+  align-items:center; justify-content:center;
+  color:var(--teal); font-family:var(--font-head);
+  font-size:13px; letter-spacing:.18em; text-transform:uppercase;
+}
+.over h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:20px; }
+.over p{ margin-bottom:18px; color:#3c4f4b; }
+.stats{ display:flex; gap:48px; margin-top:34px; }
+.stat .cijfer{
+  font-family:var(--font-head); font-weight:700;
+  font-size:40px; color:var(--teal);
+}
+.stat .label{ font-size:14px; color:#3c4f4b; }
+
+/* ============================================================
+   Transformatie Tracker (ink vlak)
+   ============================================================ */
+.tracker{ background:var(--ink); color:var(--creme); }
+.tracker .eyebrow{ color:var(--teal-licht); }
+.tracker h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:16px; }
+.tracker p.lead{ max-width:62ch; color:rgba(244,241,234,.82); margin-bottom:40px; }
+.pill{
+  display:inline-block;
+  font-family:var(--font-head); font-size:13px; font-weight:600;
+  letter-spacing:.06em;
+  border:1px solid var(--teal-licht); color:var(--teal-licht);
+  padding:8px 18px; border-radius:999px;
+  margin-bottom:28px;
+}
+.leefgebieden{
+  display:flex; flex-wrap:wrap; gap:12px; margin-bottom:56px;
+}
+.leefgebied{
+  display:flex; align-items:center; gap:10px;
+  background:rgba(244,241,234,.07);
+  border:1px solid rgba(244,241,234,.14);
+  padding:10px 18px; border-radius:999px;
+  font-size:14.5px; font-weight:500;
+}
+.leefgebied .dot{ width:10px; height:10px; border-radius:50%; flex:none; }
+.dot.groen{ background:var(--tt-groen); }
+.dot.goud{ background:var(--tt-goud); }
+.dot.oranje{ background:var(--tt-oranje); }
+.tracker-features{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:26px;
+}
+.tfeature h3{ font-size:17px; margin-bottom:8px; color:var(--creme); }
+.tfeature p{ font-size:14.5px; color:rgba(244,241,234,.72); }
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contact{ text-align:center; padding:120px 0; }
+.contact h2{ font-size:clamp(30px,3.8vw,44px); margin-bottom:18px; }
+.contact p{ max-width:52ch; margin:0 auto 38px; color:#3c4f4b; }
+.contact .mail{ display:block; margin-top:22px; font-size:15px; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+footer{
+  border-top:1px solid var(--lijn);
+  padding:38px 0;
+}
+.footer-inner{
+  max-width:var(--maxw); margin:0 auto; padding:0 28px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:14px; color:#3c4f4b;
+}
+.footer-brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--font-head); font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase; font-size:15px;
+  color:var(--ink);
+}
+
+/* ============================================================
+   Animaties
+   ============================================================ */
+.kaart{
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.kaart:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 32px rgba(33,50,47,.14);
+}
+.reveal{
+  opacity:0; transform:translateY(26px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.zichtbaar{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* ============================================================
+   Responsief
+   ============================================================ */
+@media (max-width:900px){
+  section{ padding:72px 0; }
+  .hero{ padding:70px 0 80px; }
+  .hero .wrap{ grid-template-columns:1fr; gap:44px; }
+  .hero-motief svg{ max-width:300px; }
+  .kaarten, .bouwstenen, .tracker-features{ grid-template-columns:1fr 1fr; }
+  .over .wrap{ grid-template-columns:1fr; gap:44px; }
+  .portret{ max-width:380px; }
+  .dienst{ grid-template-columns:50px 1fr; }
+  .dienst p{ grid-column:2; }
+}
+@media (max-width:640px){
+  .kaarten, .bouwstenen, .tracker-features{ grid-template-columns:1fr; }
+  .nav-links{
+    display:none;
+    position:absolute; top:100%; left:0; right:0;
+    background:var(--creme);
+    border-bottom:1px solid var(--lijn);
+    flex-direction:column; gap:0; padding:8px 0;
+  }
+  .nav-links.open{ display:flex; }
+  .nav-links a{ padding:13px 28px; width:100%; }
+  .nav-toggle{ display:block; }
+  .stats{ gap:32px; }
+  .footer-inner{ flex-direction:column; gap:14px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Kokoro — naar boven">
+      <svg class="mark" width="42" height="30" viewBox="0 0 84 60" aria-hidden="true">
+        <defs>
+          <pattern id="strepen-nav" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+            <rect width="7" height="7" fill="none"/>
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#3F918B" stroke-width="3"/>
+          </pattern>
+          <clipPath id="lens-nav">
+            <circle cx="50" cy="30" r="24"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#lens-nav)">
+          <circle cx="34" cy="30" r="24" fill="url(#strepen-nav)"/>
+        </g>
+        <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+        <circle cx="50" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+      </svg>
+      <span>Kokoro <span class="brand-sub">begeleiding</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#voorwie">Voor wie</a>
+      <a href="#aanpak">Aanpak</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#over">Over mij</a>
+      <a href="#tracker">Transformatie Tracker</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tagline-groot">Vrijheid in verbinding</span>
+      <span class="eyebrow">Vrijheid in verbinding</span>
+      <h1>Begeleiding in beschermd wonen die verder reikt dan het moment</h1>
+      <p class="sub">Kokoro versterkt teams en woonvormen: praktische training, coaching op de werkvloer en een methodiek die bewoners helpt om identiteit, gewoontes en omgeving in eigen hand te nemen.</p>
+      <a class="btn" href="mailto:vanderschalk@me.com?subject=Kennismaking%20Kokoro">Plan een kennismaking</a>
+    </div>
+    <div class="hero-motief" aria-hidden="true">
+      <svg viewBox="0 0 420 320">
+        <defs>
+          <pattern id="strepen-hero" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)">
+            <rect width="14" height="14" fill="none"/>
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#3F918B" stroke-width="5"/>
+          </pattern>
+          <clipPath id="lens-hero">
+            <circle cx="252" cy="160" r="118">
+              <animate attributeName="cx" values="252;234;252" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+            </circle>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#lens-hero)">
+          <circle cx="168" cy="160" r="118" fill="url(#strepen-hero)">
+            <animate attributeName="cx" values="168;186;168" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          </circle>
+        </g>
+        <circle cx="168" cy="160" r="118" fill="none" stroke="#3F918B" stroke-width="7">
+          <animate attributeName="cx" values="168;186;168" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </circle>
+        <circle cx="252" cy="160" r="118" fill="none" stroke="#6CAAA3" stroke-width="7">
+          <animate attributeName="cx" values="252;234;252" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ================= VOOR WIE (teal vlak) ================= -->
+<section class="voorwie" id="voorwie">
+  <div class="wrap">
+    <span class="eyebrow">Voor wie</span>
+    <h2>Voor organisaties in beschermd wonen</h2>
+    <p class="lead">U wilt dat uw begeleiders stevig staan en dat bewoners echt stappen zetten. Kokoro sluit aan op drie situaties:</p>
+    <div class="kaarten">
+      <div class="kaart">
+        <svg class="mark" width="46" height="34" viewBox="0 0 84 60" aria-hidden="true">
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+        </svg>
+        <h3>Bijscholing van uw team</h3>
+        <p>Uw begeleiders doen goed werk, maar u wilt meer diepgang en een gedeelde taal. Training en workshops die direct toepasbaar zijn in de dagelijkse begeleiding.</p>
+      </div>
+      <div class="kaart">
+        <svg class="mark" width="46" height="34" viewBox="0 0 84 60" aria-hidden="true">
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+        </svg>
+        <h3>Methodiek aanscherpen</h3>
+        <p>Uw woonvorm heeft een werkwijze, maar die leeft onvoldoende of is niet concreet genoeg. Samen maken we de methodiek scherp, werkbaar en overdraagbaar.</p>
+      </div>
+      <div class="kaart">
+        <svg class="mark" width="46" height="34" viewBox="0 0 84 60" aria-hidden="true">
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+        </svg>
+        <h3>Tijdelijke inzet</h3>
+        <p>Een gat in het rooster, een team in opbouw of extra handen in een drukke periode. Een ervaren begeleider die dag één meedraait en kwaliteit meebrengt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AANPAK ================= -->
+<section class="aanpak" id="aanpak">
+  <div class="wrap">
+    <span class="eyebrow">Aanpak</span>
+    <h2>Drie bouwstenen voor duurzame verandering</h2>
+    <p class="lead">Gedrag verandert pas blijvend als het klopt met wie iemand wil zijn, verankerd is in het dagelijks ritme en ondersteund wordt door de omgeving. Daarom werkt Kokoro langs drie lijnen:</p>
+    <div class="bouwstenen">
+      <div class="bouwsteen">
+        <svg class="mark" width="52" height="38" viewBox="0 0 84 60" aria-hidden="true">
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4" opacity=".45"/>
+        </svg>
+        <h3>Identiteit</h3>
+        <p>Niet beginnen bij het probleem, maar bij de persoon: wie wil deze bewoner zijn? Doelen die daaraan raken, houden stand als het spannend wordt.</p>
+      </div>
+      <div class="bouwsteen">
+        <svg class="mark" width="52" height="38" viewBox="0 0 84 60" aria-hidden="true">
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4" opacity=".45"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+        </svg>
+        <h3>Vaste gewoontes</h3>
+        <p>Grote plannen sneuvelen, kleine gewoontes blijven. Samen met de bewoner bouwen aan haalbare routines die het zorgplan dragen in het dagelijks leven.</p>
+      </div>
+      <div class="bouwsteen">
+        <svg class="mark" width="52" height="38" viewBox="0 0 84 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="54" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+        </svg>
+        <h3>Omgeving inrichten</h3>
+        <p>De woonvorm zelf is een interventie. Van huiskamer tot huisregels: een omgeving die gewenst gedrag makkelijk maakt en terugval minder vanzelfsprekend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIENSTEN (crème-2) ================= -->
+<section class="diensten" id="diensten">
+  <div class="wrap">
+    <span class="eyebrow">Diensten</span>
+    <h2>Wat Kokoro voor u doet</h2>
+    <p class="lead">Van een enkele workshop tot langdurige samenwerking. Altijd praktisch, altijd afgestemd op uw woonvorm.</p>
+    <div class="dienst">
+      <span class="nr">01</span>
+      <h3>Training &amp; workshop</h3>
+      <p>Interactieve sessies voor teams: werken vanuit identiteit, gewoontes opbouwen met bewoners, de omgeving inzetten als hulpmiddel. Van dagdeel tot meerdaags traject.</p>
+    </div>
+    <div class="dienst">
+      <span class="nr">02</span>
+      <h3>Coaching van begeleiders</h3>
+      <p>Individuele coaching of coaching on the job. Meelopen in de dienst, terugkijken op situaties en samen scherper worden op wat werkt bij deze bewoner.</p>
+    </div>
+    <div class="dienst">
+      <span class="nr">03</span>
+      <h3>Consult methodiek</h3>
+      <p>Doorlichten en aanscherpen van uw begeleidingsmethodiek: van visie op papier naar werkwijze die iedere begeleider kan uitleggen en toepassen.</p>
+    </div>
+    <div class="dienst">
+      <span class="nr">04</span>
+      <h3>Tijdelijke inzet</h3>
+      <p>Inzet als ervaren begeleider in uw woonvorm of Safehouse. Snel inzetbaar, zelfstandig en met oog voor het team dat er al staat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OVER MIJ ================= -->
+<section class="over" id="over">
+  <div class="wrap">
+    <div class="portret">
+      <div class="placeholder" aria-hidden="true">
+        <svg width="90" height="64" viewBox="0 0 84 60">
+          <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+          <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+        </svg>
+        Portret
+      </div>
+      <img src="assets/portret.png" alt="Kunstwerk: twee figuren van draad, rug aan rug, met daarbinnen hun innerlijke kind" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <span class="eyebrow">Over mij</span>
+      <h2>Jeppe van der Schalk</h2>
+      <p>Ik werk al ruim vijftien jaar in de zorg, waarvan een groot deel als begeleider in beschermd wonen. Ik ken de werkvloer: de nachtdiensten, de terugval na een goede week, de bewoner die pas opent als je naast hem staat in plaats van tegenover hem.</p>
+      <p>Naast begeleider ben ik ontwikkelaar. Ik bouwde de Transformatie Tracker, een instrument dat voortgang van bewoners over zes leefgebieden zichtbaar maakt voor bewoner én team. Die combinatie — praktijk en ontwikkeling — is wat Kokoro bijzonder maakt: geen theorie van buitenaf, maar methodiek die op de werkvloer is ontstaan en daar bewezen werkt.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="cijfer">15+</div>
+          <div class="label">jaar ervaring in de zorg</div>
+        </div>
+        <div class="stat">
+          <div class="cijfer">6</div>
+          <div class="label">leefgebieden in beeld met de Transformatie Tracker</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRANSFORMATIE TRACKER (ink vlak) ================= -->
+<section class="tracker" id="tracker">
+  <div class="wrap">
+    <span class="eyebrow">Eigen ontwikkeling</span>
+    <h2>Transformatie Tracker</h2>
+    <span class="pill" id="pilotPill" data-met-naam="Pilot bij Het Antwoord" data-neutraal="Pilot bij een zorgorganisatie voor beschermd wonen">Pilot bij Het Antwoord</span>
+    <p class="lead">De Transformatie Tracker maakt voortgang van bewoners zichtbaar over zes leefgebieden. Niet als administratieve verplichting, maar als gespreksinstrument: bewoner en begeleider zien samen waar het goed gaat en waar aandacht nodig is.</p>
+    <div class="leefgebieden">
+      <span class="leefgebied"><span class="dot groen"></span>Wonen</span>
+      <span class="leefgebied"><span class="dot goud"></span>Financiën</span>
+      <span class="leefgebied"><span class="dot groen"></span>Dagbesteding</span>
+      <span class="leefgebied"><span class="dot oranje"></span>Sociaal netwerk</span>
+      <span class="leefgebied"><span class="dot goud"></span>Gezondheid</span>
+      <span class="leefgebied"><span class="dot groen"></span>Zingeving</span>
+    </div>
+    <div class="tracker-features">
+      <div class="tfeature">
+        <h3>In één oogopslag</h3>
+        <p>Signaalkleuren tonen per leefgebied direct waar het loopt en waar het knelt.</p>
+      </div>
+      <div class="tfeature">
+        <h3>Samen invullen</h3>
+        <p>Bewoner en begeleider vullen de Tracker samen in. Eigenaarschap ligt bij de bewoner.</p>
+      </div>
+      <div class="tfeature">
+        <h3>Voortgang over tijd</h3>
+        <p>Ontwikkeling wordt zichtbaar over weken en maanden, ook als de dagelijkse praktijk weerbarstig is.</p>
+      </div>
+      <div class="tfeature">
+        <h3>Voedt het zorgplan</h3>
+        <p>Uitkomsten sluiten aan op het zorgplan en geven het team concrete aanknopingspunten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>Kennismaken?</h2>
+    <p>Vertel kort waar uw organisatie staat en waar u naartoe wilt. U ontvangt binnen twee werkdagen een reactie, en een eerste gesprek is altijd vrijblijvend.</p>
+    <a class="btn" href="mailto:vanderschalk@me.com?subject=Kennismaking%20Kokoro">Stuur een bericht</a>
+    <a class="mail" href="mailto:vanderschalk@me.com">vanderschalk@me.com</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" width="34" height="24" viewBox="0 0 84 60" aria-hidden="true">
+        <circle cx="34" cy="30" r="24" fill="none" stroke="#3F918B" stroke-width="4"/>
+        <circle cx="50" cy="30" r="24" fill="none" stroke="#6CAAA3" stroke-width="4"/>
+      </svg>
+      <span>Kokoro <span class="brand-sub">begeleiding</span></span>
+    </div>
+    <div>Vrijheid in verbinding</div>
+    <div>&copy; <span id="jaar">2026</span> Kokoro &middot; Jeppe van der Schalk</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Openstaande besluiten (build-spec §0) — aanpasbare vlaggen.
+   Beide teksten blijven in de code aanwezig; wijzig alleen
+   deze twee waarden zodra Jeppe beslist.
+   ============================================================ */
+const KOKORO_CONFIG = {
+  TAGLINE_PROMINENT: false,   // true = tagline als groot hero-element, false = kleine eyebrow
+  NOEM_HET_ANTWOORD: true     // true = pilot met naam "Het Antwoord", false = neutraal
+};
+
+document.body.classList.toggle('tagline-prominent', KOKORO_CONFIG.TAGLINE_PROMINENT);
+
+const pill = document.getElementById('pilotPill');
+pill.textContent = KOKORO_CONFIG.NOEM_HET_ANTWOORD
+  ? pill.dataset.metNaam
+  : pill.dataset.neutraal;
+
+document.getElementById('jaar').textContent = new Date().getFullYear();
+
+function toggleNav(btn){
+  const links = document.getElementById('navLinks');
+  const open = links.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+document.querySelectorAll('.nav-links a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+);
+
+/* Scroll-reveal: blokken schuiven zacht omhoog zodra ze in beeld komen.
+   Gestaffeld per groep; bij prefers-reduced-motion staat alles direct stil. */
+const revealElementen = [...document.querySelectorAll('.kaart, .bouwsteen, .dienst, .tfeature, .leefgebied, .stat, .portret')];
+const beweging = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (beweging) {
+  revealElementen.forEach(el => {
+    el.classList.add('reveal');
+    const idx = [...el.parentElement.children].indexOf(el);
+    el.style.transitionDelay = Math.min(idx * 90, 450) + 'ms';
+  });
+  const toonZichtbare = () => {
+    const grens = window.innerHeight * 0.92;
+    revealElementen.forEach(el => {
+      if (!el.classList.contains('zichtbaar') && el.getBoundingClientRect().top < grens) {
+        el.classList.add('zichtbaar');
+      }
+    });
+  };
+  window.addEventListener('scroll', toonZichtbare, { passive: true });
+  window.addEventListener('resize', toonZichtbare);
+  toonZichtbare();
+}
+</script>
+</body>
+</html>
